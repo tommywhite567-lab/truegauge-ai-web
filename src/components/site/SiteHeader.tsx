@@ -27,6 +27,7 @@ type NavLink = HashLink | RouteLink;
 const navLinks: NavLink[] = [
   { to: "/", hash: "services", label: "Services" },
   { to: "/", hash: "approach", label: "Approach" },
+  { to: "/", hash: "about", label: "About" },
   { to: "/", hash: "results", label: "Results" },
   { to: "/measure", label: "Measure" },
 ];

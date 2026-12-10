@@ -1,3 +1,4 @@
 # Open tasks
 
-- [ ] Add the About Us section after the user provides approved copy and an image.
+- [x] About section copy added.
+- [ ] Add Brandon's photo to the About section once provided.

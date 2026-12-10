@@ -234,6 +234,44 @@ function Index() {
         </div>
       </section>
 
+      {/* About */}
+      <section id="about" className="bg-background py-24 lg:py-32">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">About</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
+              Built by someone who's lived the mess.
+            </h2>
+            <div className="mt-8 flex items-center gap-4">
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <GaugeMark className="h-7 w-7" />
+              </div>
+              <div>
+                <p className="font-medium text-foreground">Brandon</p>
+                <p className="text-sm text-muted-foreground">Founder, Truegauge AI</p>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="text-foreground">Hi, I'm Brandon, founder of Truegauge AI.</p>
+            <p>
+              I've spent my career inside operations, where systems change, data gets messy, and
+              capable people lose hours to re-typing, chasing and checking.
+            </p>
+            <p>
+              That's why I started Truegauge. Not to sell AI, but to fix the admin that quietly slows
+              a business down, and to prove it with numbers. Every engagement starts with a baseline
+              and ends with a before-and-after, because if we can't measure the difference, we
+              haven't made one.
+            </p>
+            <p>
+              When you work with Truegauge, you work with me directly. I scope it, build it, and stay
+              on call until it sticks.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Results / testimonial */}
       <section id="results" className="bg-background py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
