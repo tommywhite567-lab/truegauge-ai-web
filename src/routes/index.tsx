@@ -66,7 +66,7 @@ function Index() {
         <section className="mt-16 w-full rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] p-6 text-left sm:p-8">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">About</p>
           <h2 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
-            Built by someone who's lived the mess.
+            The person behind the gauge.
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-[140px_minmax(0,1fr)]">
             <div>
@@ -88,10 +88,7 @@ function Index() {
                 capable people lose hours to re-typing, chasing and checking.
               </p>
               <p>
-                That's why I started Truegauge. Not to sell AI, but to fix the admin that quietly
-                slows a business down, and to prove it with numbers. Every engagement starts with a
-                baseline and ends with a before-and-after, because if we can't measure the
-                difference, we haven't made one.
+                I didn't start Truegauge to sell AI. I started it to automate the repetitive workflows that quietly slow a business down: capturing orders and documents, drafting routine replies, reconciling records, building reports. The aim is simple: hours back for your team, fewer errors, and work that moves faster. Every engagement starts with a baseline and ends with a before-and-after, because if we can't measure the difference, we haven't made one.
               </p>
               <p>
                 When you work with Truegauge, you work with me directly. I scope it, build it, and

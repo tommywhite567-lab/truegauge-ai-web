@@ -221,7 +221,7 @@ export function FullSite() {
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">About</p>
             <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
-              Built by someone who's lived the mess.
+              The person behind the gauge.
             </h2>
             <div className="mt-8 max-w-sm">
               <img
@@ -245,10 +245,7 @@ export function FullSite() {
               capable people lose hours to re-typing, chasing and checking.
             </p>
             <p>
-              That's why I started Truegauge. Not to sell AI, but to fix the admin that quietly slows
-              a business down, and to prove it with numbers. Every engagement starts with a baseline
-              and ends with a before-and-after, because if we can't measure the difference, we
-              haven't made one.
+              I didn't start Truegauge to sell AI. I started it to automate the repetitive workflows that quietly slow a business down: capturing orders and documents, drafting routine replies, reconciling records, building reports. The aim is simple: hours back for your team, fewer errors, and work that moves faster. Every engagement starts with a baseline and ends with a before-and-after, because if we can't measure the difference, we haven't made one.
             </p>
             <p>
               When you work with Truegauge, you work with me directly. I scope it, build it, and stay
