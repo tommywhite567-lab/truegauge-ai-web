@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import gaugeHero from "@/assets/gauge-hero.jpg";
+import brandonPhoto from "@/assets/brandon-founder.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -242,11 +243,16 @@ function Index() {
             <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
               Built by someone who's lived the mess.
             </h2>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <GaugeMark className="h-7 w-7" />
-              </div>
-              <div>
+            <div className="mt-8 max-w-sm">
+              <img
+                src={brandonPhoto.url}
+                alt="Brandon, founder of Truegauge AI"
+                width={800}
+                height={800}
+                loading="lazy"
+                className="aspect-square w-full rounded-2xl object-cover shadow-elevated"
+              />
+              <div className="mt-4">
                 <p className="font-medium text-foreground">Brandon</p>
                 <p className="text-sm text-muted-foreground">Founder, Truegauge AI</p>
               </div>
