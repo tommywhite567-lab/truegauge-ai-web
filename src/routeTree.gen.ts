@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FullSiteRouteImport } from './routes/full-site'
 import { Route as MeasureRouteImport } from './routes/measure'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullSiteRoute = FullSiteRouteImport.update({
+  id: '/full-site',
+  path: '/full-site',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeasureRoute = MeasureRouteImport.update({
@@ -25,27 +31,31 @@ const MeasureRoute = MeasureRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/full-site': typeof FullSiteRoute
   '/measure': typeof MeasureRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/full-site': typeof FullSiteRoute
   '/measure': typeof MeasureRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/full-site': typeof FullSiteRoute
   '/measure': typeof MeasureRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/measure'
+  fullPaths: '/' | '/full-site' | '/measure'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/measure'
-  id: '__root__' | '/' | '/measure'
+  to: '/' | '/full-site' | '/measure'
+  id: '__root__' | '/' | '/full-site' | '/measure'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FullSiteRoute: typeof FullSiteRoute
   MeasureRoute: typeof MeasureRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-site': {
+      id: '/full-site'
+      path: '/full-site'
+      fullPath: '/full-site'
+      preLoaderRoute: typeof FullSiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/measure': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FullSiteRoute: FullSiteRoute,
   MeasureRoute: MeasureRoute,
 }
 export const routeTree = rootRouteImport

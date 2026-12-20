@@ -32,7 +32,13 @@ const navLinks: NavLink[] = [
   { to: "/measure", label: "Measure" },
 ];
 
-export function SiteHeader({ className }: { className?: string }) {
+export function SiteHeader({
+  className,
+  homePath = "/",
+}: {
+  className?: string;
+  homePath?: "/" | "/full-site";
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,7 +49,7 @@ export function SiteHeader({ className }: { className?: string }) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to={homePath} className="flex items-center gap-2.5">
           <GaugeMark className="h-7 w-7 shrink-0 text-primary" />
           <span className="font-display text-[17px] font-semibold tracking-tight">
             Truegauge<span className="text-primary"> AI</span>
@@ -64,7 +70,7 @@ export function SiteHeader({ className }: { className?: string }) {
             ) : (
               <Link
                 key={link.label}
-                to={link.to}
+                to={homePath}
                 hash={link.hash}
                 className="transition-colors hover:text-foreground"
               >
@@ -73,7 +79,7 @@ export function SiteHeader({ className }: { className?: string }) {
             )
           )}
           <Link
-            to="/"
+            to={homePath}
             hash="contact"
             className="transition-colors hover:text-foreground"
           >
@@ -83,7 +89,7 @@ export function SiteHeader({ className }: { className?: string }) {
 
         <div className="flex items-center gap-3">
           <Link
-            to="/"
+            to={homePath}
             hash="contact"
             className="hidden h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-teal-deep sm:inline-flex"
           >
@@ -107,7 +113,7 @@ export function SiteHeader({ className }: { className?: string }) {
                   return (
                     <SheetClose asChild key={link.label}>
                       <Link
-                        to={link.to}
+                        to={link.to === "/measure" ? link.to : homePath}
                         {...hashProp}
                         className="text-lg font-medium text-foreground transition-colors hover:text-primary"
                       >
@@ -118,7 +124,7 @@ export function SiteHeader({ className }: { className?: string }) {
                 })}
                 <SheetClose asChild>
                   <Link
-                    to="/"
+                    to={homePath}
                     hash="contact"
                     className="text-lg font-medium text-foreground transition-colors hover:text-primary"
                   >
@@ -127,7 +133,7 @@ export function SiteHeader({ className }: { className?: string }) {
                 </SheetClose>
                 <SheetClose asChild>
                   <Link
-                    to="/"
+                    to={homePath}
                     hash="contact"
                     className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-teal-deep"
                   >

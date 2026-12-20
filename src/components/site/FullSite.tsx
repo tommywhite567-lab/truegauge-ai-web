@@ -62,10 +62,10 @@ const approach = [
 ];
 
 /** Full marketing site, hidden behind the splash page until launch. */
-export function FullSite() {
+export function FullSite({ homePath = "/" }: { homePath?: "/" | "/full-site" }) {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader />
+      <SiteHeader homePath={homePath} />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-charcoal text-primary-foreground">
@@ -87,7 +87,7 @@ export function FullSite() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-teal">
-                <Link to="/" hash="contact">
+                <Link to={homePath} hash="contact">
                   Book an audit
                 </Link>
               </Button>
