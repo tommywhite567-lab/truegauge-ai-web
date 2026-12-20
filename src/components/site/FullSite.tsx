@@ -1,12 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  BookOpen,
-  CalendarClock,
-  Inbox,
-  LineChart,
-  PenLine,
-  ShieldCheck,
-} from "lucide-react";
+import { CalendarClock, Inbox, PenLine } from "lucide-react";
 import { GaugeMark } from "@/components/site/GaugeMark";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -18,39 +11,26 @@ import brandonPhoto from "@/assets/brandon-founder.png.asset.json";
 const services = [
   {
     icon: Inbox,
-    title: "Intake & Structuring",
+    title: "Capture",
+    oneLiner:
+      "An AI assistant that reads incoming orders and documents and turns them into clean records, for your team to check.",
     description:
-      "Turn messy emails, forms, and documents into clean, structured records — automatically, without re-typing anything.",
+      "Orders, forms and documents arrive by email and land as structured records, with missing paperwork chased automatically and everything filed where it belongs. Anything that doesn't match is flagged for a person, never guessed.",
   },
   {
     icon: PenLine,
-    title: "Response Drafting",
+    title: "Respond",
+    oneLiner:
+      "An AI assistant that sorts your inbox and drafts every reply for your team to approve.",
     description:
-      "Draft replies to routine queries — order status, FAQs, follow-ups — ready for your team to review and send.",
-  },
-  {
-    icon: LineChart,
-    title: "Reporting & Summarisation",
-    description:
-      "Recurring reports and weekly digests, pulled and written automatically so no one's assembling spreadsheets by hand.",
+      "Incoming emails are sorted by type and urgency, and routine replies are drafted and waiting. Your team reviews and sends, and anything urgent is flagged to the right person straight away. Nothing goes to a customer without a person seeing it first.",
   },
   {
     icon: CalendarClock,
-    title: "Scheduling & Status Updates",
+    title: "Follow up",
+    oneLiner: "Automatic reminders and checks, so nothing slips through the cracks.",
     description:
-      "Automatic confirmations, reminders, and status notifications — so your team isn't chasing or repeating themselves.",
-  },
-  {
-    icon: BookOpen,
-    title: "Knowledge Capture",
-    description:
-      "Turn what's in your team's heads into written procedures and FAQs, without anyone having to sit down and write a manual.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Data Reconciliation",
-    description:
-      "Automated checks that flag mismatches and inconsistencies across your records — built to catch what's easy to miss, not to replace a full audit.",
+      "Unanswered quotes, missing documents and overdue payments are chased on schedule, in your words and at the times you choose. Invoices are checked against orders and delivery notes, and mismatches are flagged before they cost you.",
   },
 ];
 
@@ -159,10 +139,10 @@ export function FullSite() {
               Services
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
-              Automation that fits the way you already work.
+              Three ways to take admin off your team's plate.
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              We focus on practical, high-friction tasks first — the ones that quietly eat up hours every week.
+              We start with the paperwork and messages that eat up hours every week, then measure the difference.
             </p>
           </div>
 
@@ -177,6 +157,9 @@ export function FullSite() {
                     <service.icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-lg font-semibold">{service.title}</h3>
+                  <p className="text-sm font-medium leading-relaxed text-foreground">
+                    {service.oneLiner}
+                  </p>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {service.description}
                   </p>
@@ -255,40 +238,23 @@ export function FullSite() {
         </div>
       </section>
 
-      {/* Results / testimonial */}
+      {/* Results */}
       <section id="results" className="bg-background py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-                Results
-              </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
-                We measure what matters.
-              </h2>
-              <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-                Every engagement starts with a baseline and ends with a comparison. You see the
-                reduction in hours, errors, and response time — not vague promises.
-              </p>
-              <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-teal-deep">
-                <Link to="/measure">Try the measurement demo</Link>
-              </Button>
-            </div>
-
-            <Card className="border-border/70 bg-card shadow-elevated">
-              <CardContent className="p-8">
-                <GaugeMark className="h-8 w-8 text-primary" />
-                <blockquote className="mt-6 text-lg leading-relaxed text-foreground">
-                  “Truegauge mapped our quote workflow in days and built an automation that cut our
-                  admin time dramatically. The best part was seeing the before-and-after numbers in
-                  the report.”
-                </blockquote>
-                <div className="mt-6">
-                  <p className="font-medium text-foreground">Operations Director</p>
-                  <p className="text-sm text-muted-foreground">South African services business</p>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
+              Results
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
+              We measure what matters.
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">
+              Every engagement starts with a baseline and ends with a comparison. You see the
+              reduction in hours, errors, and response time — not vague promises.
+            </p>
+            <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-teal-deep">
+              <Link to="/measure">Try the measurement demo</Link>
+            </Button>
           </div>
         </div>
       </section>
