@@ -96,7 +96,10 @@ export function FullSite({ homePath = "/" }: { homePath?: "/" | "/full-site" }) 
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-teal"
               >
-                <Link to="/measure">See how we measure</Link>
+                <Link
+                  to="/measure"
+                  search={homePath === "/full-site" ? { preview: true } : {}}
+                >See how we measure</Link>
               </Button>
             </div>
 
@@ -253,7 +256,10 @@ export function FullSite({ homePath = "/" }: { homePath?: "/" | "/full-site" }) 
               reduction in hours, errors, and response time — not vague promises.
             </p>
             <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-teal-deep">
-              <Link to="/measure">Try the measurement demo</Link>
+              <Link
+                  to="/measure"
+                  search={homePath === "/full-site" ? { preview: true } : {}}
+                >Try the measurement demo</Link>
             </Button>
           </div>
         </div>

@@ -5,8 +5,12 @@ import { GaugeMark } from "@/components/site/GaugeMark";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/measure")({
-  beforeLoad: () => {
-    throw redirect({ to: "/" });
+  validateSearch: (search: Record<string, unknown>): { preview?: boolean } =>
+    search["preview"] === "true" || search["preview"] === true ? { preview: true } : {},
+  beforeLoad: ({ search }) => {
+    if (!search.preview) {
+      throw redirect({ to: "/" });
+    }
   },
   head: () => ({
     meta: [
@@ -201,6 +205,8 @@ function GaugeDial({
 }
 
 function MeasurePage() {
+  const { preview } = Route.useSearch();
+  const homePath = preview ? "/full-site" : "/";
   const [selected, setSelected] = useState<Metric>(metrics[0]);
   const [value, setValue] = useState<number>(metrics[0].baseline);
   const [phase, setPhase] = useState<"idle" | "animating" | "done">("idle");
@@ -250,7 +256,7 @@ function MeasurePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader />
+      <SiteHeader homePath={homePath} />
 
       <main className="relative overflow-hidden border-b border-border bg-charcoal text-primary-foreground">
         <div className="dial-ring pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] opacity-70" />
@@ -346,7 +352,7 @@ function MeasurePage() {
             <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-primary-foreground/50">
               These are illustrative figures for demonstration. A real engagement starts with a two-week
               audit to set your actual baseline before any build begins —{" "}
-              <Link to="/" hash="approach" className="underline underline-offset-2 transition-colors hover:text-primary-foreground/80">
+              <Link to={homePath} hash="approach" className="underline underline-offset-2 transition-colors hover:text-primary-foreground/80">
                 see Approach
               </Link>
               .

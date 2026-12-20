@@ -40,6 +40,7 @@ export function SiteHeader({
   homePath?: "/" | "/full-site";
 }) {
   const [open, setOpen] = useState(false);
+  const measureSearch = homePath === "/full-site" ? { preview: true } : {};
 
   return (
     <header
@@ -62,6 +63,7 @@ export function SiteHeader({
               <Link
                 key={link.label}
                 to={link.to}
+                search={measureSearch}
                 activeProps={{ className: "text-foreground font-medium" }}
                 className="transition-colors hover:text-foreground"
               >
@@ -114,6 +116,7 @@ export function SiteHeader({
                     <SheetClose asChild key={link.label}>
                       <Link
                         to={link.to === "/measure" ? link.to : homePath}
+                        search={link.to === "/measure" ? measureSearch : {}}
                         {...hashProp}
                         className="text-lg font-medium text-foreground transition-colors hover:text-primary"
                       >
