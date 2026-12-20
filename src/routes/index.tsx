@@ -50,16 +50,16 @@ function Index() {
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <a
-            href="mailto:hello@truegauge-ai.co.za"
+            href="mailto:brandon@truegauge-ai.co.za"
             className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors hover:bg-teal"
           >
-            hello@truegauge-ai.co.za
+            brandon@truegauge-ai.co.za
           </a>
           <a
-            href="tel:+27832050567"
+            href="tel:+27703866837"
             className="inline-flex h-12 items-center rounded-md border border-primary-foreground/25 px-6 text-sm font-medium text-primary-foreground/85 transition-colors hover:border-primary-foreground/50"
           >
-            +27 83 205 0567
+            +27 70 386 6837
           </a>
         </div>
 
