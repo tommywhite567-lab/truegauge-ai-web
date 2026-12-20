@@ -87,9 +87,9 @@ export function FullSite({ homePath = "/" }: { homePath?: "/" | "/full-site" }) 
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-teal">
-                <Link to={homePath} hash="contact">
+                <a href="mailto:brandon@truegauge-ai.co.za?subject=Two-week%20audit%20enquiry">
                   Book an audit
-                </Link>
+                </a>
               </Button>
               <Button
                 asChild

@@ -64,6 +64,7 @@ export function SiteHeader({
                 key={link.label}
                 to={link.to}
                 search={measureSearch}
+                reloadDocument
                 activeProps={{ className: "text-foreground font-medium" }}
                 className="transition-colors hover:text-foreground"
               >
@@ -90,13 +91,12 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            to={homePath}
-            hash="contact"
+          <a
+            href="mailto:brandon@truegauge-ai.co.za?subject=Two-week%20audit%20enquiry"
             className="hidden h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-teal-deep sm:inline-flex"
           >
             Book an audit
-          </Link>
+          </a>
 
           <button
             onClick={() => setOpen(true)}
@@ -117,6 +117,7 @@ export function SiteHeader({
                       <Link
                         to={link.to === "/measure" ? link.to : homePath}
                         search={link.to === "/measure" ? measureSearch : {}}
+                        reloadDocument={link.to === "/measure"}
                         {...hashProp}
                         className="text-lg font-medium text-foreground transition-colors hover:text-primary"
                       >
@@ -135,13 +136,12 @@ export function SiteHeader({
                   </Link>
                 </SheetClose>
                 <SheetClose asChild>
-                  <Link
-                    to={homePath}
-                    hash="contact"
+                  <a
+                    href="mailto:brandon@truegauge-ai.co.za?subject=Two-week%20audit%20enquiry"
                     className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-teal-deep"
                   >
                     Book an audit
-                  </Link>
+                  </a>
                 </SheetClose>
               </div>
             </SheetContent>
